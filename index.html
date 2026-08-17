@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مفاجأة التخرج! 🎓</title>
+    
+    <!-- الوسوم الخاصة بالمعاينة الخارجية للرابط -->
+    <meta name="description" content="اضغط على الرابط في مفاجأة حلوة بتستناك! 🎓✨">
+    <meta property="og:title" content="مفاجأة التخرج! 🎓">
+    <meta property="og:description" content="اضغط على الرابط في مفاجأة حلوة بتستناك! 🎓✨">
+
     <style>
         :root {
             --gold: #D4AF37;
@@ -30,7 +36,6 @@
             transition: background-color 0.8s ease;
         }
 
-        /* حاوية اللعبة */
         #game-container {
             width: 100vw;
             height: 100vh;
@@ -49,7 +54,6 @@
             text-shadow: 0 2px 8px rgba(0,0,0,0.6);
         }
 
-        /* زر الهروب */
         #run-button {
             padding: 16px 36px;
             font-size: 1.3rem;
@@ -69,7 +73,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* حاوية الرسالة */
         #message-container {
             display: none;
             flex-direction: column;
@@ -101,7 +104,6 @@
             margin-bottom: 20px;
         }
 
-        /* تساقط قبعات التخرج */
         .falling-cap {
             position: fixed;
             font-size: 28px;
@@ -145,11 +147,9 @@
 
         function escapeButton(e) {
             if (count < 7) {
-                // منع التفاعل الافتراضي للمس لضمان عدم الضغط المباشر
                 if (e.type === 'touchstart') e.preventDefault();
 
-                // حساب موقع جديد آمن داخل الشاشة
-                const randomX = Math.floor(Math.random() * 70) + 15; // بين 15% و 85%
+                const randomX = Math.floor(Math.random() * 70) + 15;
                 const randomY = Math.floor(Math.random() * 70) + 15;
 
                 btn.style.left = randomX + '%';
@@ -163,17 +163,15 @@
             }
         }
 
-        // دعم تحريك الماوس واللمس على التلفون
         btn.addEventListener('mouseover', escapeButton);
         btn.addEventListener('touchstart', escapeButton);
 
-        // عند الضغط بعد استسلام الزر
         btn.addEventListener('click', () => {
             if (count >= 8) {
                 gameContainer.style.display = 'none';
                 messageContainer.style.display = 'flex';
                 document.body.style.backgroundColor = '#000000';
-                document.body.style.overflowY = 'auto'; // السماح بالتمرير
+                document.body.style.overflowY = 'auto';
                 startCaps();
             }
         });
