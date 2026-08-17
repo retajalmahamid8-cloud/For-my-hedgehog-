@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفاجأة التخرج! 🎓</title>
+<style>
+:root {
+--gold: #D4AF37;
+--dark: #121212;
+--light: #FFFFFF;
+--background: #1e1e1e;
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: var(--background);
+color: var(--light);
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+overflow-x: hidden;
+transition: background-color 1s ease;
+}
+
+#game-container {
+position: absolute;
+width: 100%;
+height: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+z-index: 10;
+}
+
+#game-container h1 {
+color: var(--gold);
+text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+margin-bottom: 20px;
+font-size: 2.2rem;
+text-align: center;
+}
+
+#run-button {
+padding: 15px 35px;
+font-size: 1.3rem;
+color: var(--dark);
+background-color: var(--gold);
+border: 2px solid var(--gold);
+border-radius: 50px;
+cursor: pointer;
+box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+position: absolute;
+}
+
+#run-button:hover {
+opacity: 0;
+}
+
+#message-container {
+display: none;
+flex-direction: column;
+align-items: center;
+max-width: 800px;
+width: 90%;
+margin: 20px auto;
+text-align: center;
+z-index: 5;
+position: relative;
+}
+
+.falling-cap {
+position: fixed;
+font-size: 30px;
+pointer-events: none;
+z-index: 1;
+top: -50px;
+animation: fall linear infinite;
+}
+
+@keyframes fall {
+to {
+transform: translateY(110vh) rotate(360deg);
+}
+}
+
+#message-container h2 {
+color: var(--gold);
+font-size: 2.2rem;
+margin-bottom: 15px;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+#message {
+font-size: 1.1rem;
+line-height: 1.8;
+background: rgba(0, 0, 0, 0.8);
+padding: 20px;
+border-radius: 20px;
+border: 2px solid var(--gold);
+color: var(--light);
+margin-bottom: 25px;
+text-align: right;
+max-height: 50vh;
+overflow-y: auto;
+box-sizing: border-box;
+}
+
+#photos-container {
+display: flex;
+gap: 15px;
+justify-content: center;
+flex-wrap: wrap;
+}
+
+.photo {
+width: 180px;
+height: 180px;
+border-radius: 15px;
+object-fit: cover;
+border: 3px solid var(--gold);
+box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.placeholder {
+width: 180px;
+height: 180px;
+border-radius: 15px;
+border: 3px solid var(--gold);
+background-color: var(--dark);
+display: flex;
+justify-content: center;
+align-items: center;
+font-weight: bold;
+color: var(--gold);
+box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+</style>
+</head>
+<body>
+
+<div id="game-container">
+<h1>صيد الرسالة! 🎓</h1>
+<button id="run-button">اضغط هنا لفتح الرسالة!</button>
+</div>
+
+<div id="message-container">
+<h2>مببارركك حموززتيي 🎉🎓</h2>
+<div id="message">
+<p>
+اهلاً اهلاً حموزتيي انا من المستقبل نعهه بمزح اليوم الاثنيننن اظن الخميس النتائج المهم لما تقرأها يعني النتائج طلعتتتت!! اولا ممببباارركك وشو ماكانت النتيجة انا فخووورة فيييك جدًا (دمعت) فالك ال29 يزممم جدجد بتستحقهاا وزيادة وان شاء الله السنة الجاي بتفلل امهاا وينزل اسمك مع اوائل المملكهه .<br><br>
+واثقة فيك ثقة بشكل أعمى وبتمنالك الخير بكل خطوة بتمشيها بحياتك واليومم لازم تفرححح وماتخلي اشي يأثر عليك هاي نتيجة تعبك وسهرك وانا شاهدة والله وماخفي أعظم فلا تقصر بفرحتك.<br><br>
+وتذكر انا معك دائما وبكل قرار ولو احتجت اييي اشي انا اول حد بيجيك.<br><br>
+وشكرااا على كلشي أوقاتك ووقففاتك معي بأيام صعبة وكنت سبب ومشجع اني اتفوق اكثر شكرنن من القلب ولسا بتعلم منكك جد حمزة انت انسان عقلك واعي ولطيف وشكرا لأنك ماكنت غلطة بحياتي،<br><br>
+وأتمنى علاقتنا تستمر للأبد ووبس والله هاد غيض من فيض عن اللي نفسي أحكيه واللي بقدر أقدمه حاليا.<br><br>
+وكمان مرة ألف مبروووك ومنها للأعلى يابزنس مان ❤️
+</p>
+</div>
+
+<div id="photos-container">
+<img src="photo1.jpg" alt="صورتنا 1" class="photo" onerror="this.outerHTML='<div class=placeholder>صورتنا الحلوة 1</div>'">
+<img src="photo2.jpg" alt="صورتنا 2" class="photo" onerror="this.outerHTML='<div class=placeholder>صورتنا الحلوة 2</div>'">
+</div>
+</div>
+
+<script>
+const runButton = document.getElementById('run-button');
+const gameContainer = document.getElementById('game-container');
+const messageContainer = document.getElementById('message-container');
+let moveCount = 0;
+
+function moveButton() {
+const containerRect = gameContainer.getBoundingClientRect();
+const buttonRect = runButton.getBoundingClientRect();
+
+let x, y;
+do {
+x = Math.random() * (containerRect.width - buttonRect.width - 20) + 10;
+y = Math.random() * (containerRect.height - buttonRect.height - 20) + 10;
+} while (Math.abs(x - buttonRect.left) < 100 || Math.abs(y - buttonRect.top) < 100);
+
+runButton.style.left = ${x}px; runButton.style.top = ``${y}px;
+
+moveCount++;
+
+if (moveCount === 8) {
+runButton.style.position = 'static';
+runButton.innerText = 'أخيراً! اضغط الآن!';
+runButton.style.transform = 'scale(1.1)';
+runButton.style.backgroundColor = '#FFD700';
+runButton.removeEventListener('mouseover', moveButton);
+runButton.addEventListener('click', openMessage);
+}
+}
+
+runButton.addEventListener('mouseover', moveButton);
+
+function openMessage() {
+gameContainer.style.display = 'none';
+messageContainer.style.display = 'flex';
+document.body.style.backgroundColor = '#000000';
+document.body.style.overflowY = 'auto';
+startFallingCaps();
+}
+
+function startFallingCaps() {
+for (let i = 0; i < 30; i++) {
+const cap = document.createElement('div');
+cap.classList.add('falling-cap');
+cap.innerText = '🎓';
+cap.style.left = ${Math.random() * 100}vw; cap.style.animationDelay = ``${Math.random() * 5}s;
+cap.style.animationDuration = ${Math.random() * 5 + 3}s;
+cap.style.opacity = Math.random();
+document.body.appendChild(cap);
+}
+}
+</script>
+</body>
+</html>
